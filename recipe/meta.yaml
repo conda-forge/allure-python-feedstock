@@ -1,5 +1,5 @@
 {% set name = "allure-python" %}
-{% set version = "2.16.2" %}
+{% set version = "2.17.0" %}
 
 
 package:
@@ -8,9 +8,12 @@ package:
 
 source:
   url: https://github.com/allure-framework/{{ name }}/archive/{{ version }}.tar.gz
-  sha256: b4155fb35777006335a0b2b51a28b82efdf6206e99335b9490d26dc4d616f07a
+  sha256: 76e96e2259b1827aca392755a71cb785afe1a1203cf4be0c2799c7022f9b298d
 
 build:
+  # Not inherited by the outputs (which need to set it too), but prevents
+  # rerendering from creating a CI job for each Python version
+  noarch: python
   number: 0
 
 outputs:
@@ -20,7 +23,7 @@ outputs:
     requirements:
       host:
         - pip
-        - python {{ python_min }}
+        - python {{ python_min }}.*
         - setuptools
         - setuptools-scm
       run:
@@ -30,7 +33,7 @@ outputs:
     script: install.sh
     test:
       requires:
-        - python {{ python_min }}
+        - python {{ python_min }}.*
       imports:
         - allure
         - allure_commons
@@ -40,7 +43,7 @@ outputs:
     requirements:
       host:
         - pip
-        - python {{ python_min }}
+        - python {{ python_min }}.*
         - setuptools
         - setuptools-scm
       run:
@@ -50,7 +53,7 @@ outputs:
     script: install.sh
     test:
       requires:
-        - python {{ python_min }}
+        - python {{ python_min }}.*
       imports:
         - allure_behave
   - name: allure-nose2
@@ -59,7 +62,7 @@ outputs:
     requirements:
       host:
         - pip
-        - python {{ python_min }}
+        - python {{ python_min }}.*
         - setuptools
         - setuptools-scm
       run:
@@ -69,7 +72,7 @@ outputs:
     script: install.sh
     test:
       requires:
-        - python {{ python_min }}
+        - python {{ python_min }}.*
       imports:
         - allure_nose2
   - name: allure-pytest
@@ -78,7 +81,7 @@ outputs:
     requirements:
       host:
         - pip
-        - python {{ python_min }}
+        - python {{ python_min }}.*
         - setuptools
         - setuptools-scm
       run:
@@ -88,7 +91,7 @@ outputs:
     script: install.sh
     test:
       requires:
-        - python {{ python_min }}
+        - python {{ python_min }}.*
       imports:
         - allure_pytest
   - name: allure-pytest-bdd
@@ -97,7 +100,7 @@ outputs:
     requirements:
       host:
         - pip
-        - python {{ python_min }}
+        - python {{ python_min }}.*
         - setuptools
         - setuptools-scm
       run:
@@ -108,7 +111,7 @@ outputs:
     script: install.sh
     test:
       requires:
-        - python {{ python_min }}
+        - python {{ python_min }}.*
       imports:
         - allure_pytest_bdd
   - name: allure-robotframework
@@ -117,7 +120,7 @@ outputs:
     requirements:
       host:
         - pip
-        - python {{ python_min }}
+        - python {{ python_min }}.*
         - setuptools
         - setuptools-scm
       run:
@@ -127,7 +130,7 @@ outputs:
     script: install.sh
     test:
       requires:
-        - python {{ python_min }}
+        - python {{ python_min }}.*
       imports:
         - AllureLibrary
         - allure_robotframework
