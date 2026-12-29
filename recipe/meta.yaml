@@ -11,6 +11,9 @@ source:
   sha256: 76e96e2259b1827aca392755a71cb785afe1a1203cf4be0c2799c7022f9b298d
 
 build:
+  # Not inherited by the outputs (which need to set it too), but prevents
+  # rerendering from creating a CI job for each Python version
+  noarch: python
   number: 0
 
 outputs:
