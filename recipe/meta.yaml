@@ -20,7 +20,7 @@ outputs:
     requirements:
       host:
         - pip
-        - python {{ python_min }}
+        - python {{ python_min }}.*
         - setuptools
         - setuptools-scm
       run:
@@ -30,7 +30,7 @@ outputs:
     script: install.sh
     test:
       requires:
-        - python {{ python_min }}
+        - python {{ python_min }}.*
       imports:
         - allure
         - allure_commons
@@ -40,7 +40,7 @@ outputs:
     requirements:
       host:
         - pip
-        - python {{ python_min }}
+        - python {{ python_min }}.*
         - setuptools
         - setuptools-scm
       run:
@@ -50,7 +50,7 @@ outputs:
     script: install.sh
     test:
       requires:
-        - python {{ python_min }}
+        - python {{ python_min }}.*
       imports:
         - allure_behave
   - name: allure-nose2
@@ -59,7 +59,7 @@ outputs:
     requirements:
       host:
         - pip
-        - python {{ python_min }}
+        - python {{ python_min }}.*
         - setuptools
         - setuptools-scm
       run:
@@ -69,7 +69,7 @@ outputs:
     script: install.sh
     test:
       requires:
-        - python {{ python_min }}
+        - python {{ python_min }}.*
       imports:
         - allure_nose2
   - name: allure-pytest
@@ -78,7 +78,7 @@ outputs:
     requirements:
       host:
         - pip
-        - python {{ python_min }}
+        - python {{ python_min }}.*
         - setuptools
         - setuptools-scm
       run:
@@ -88,7 +88,7 @@ outputs:
     script: install.sh
     test:
       requires:
-        - python {{ python_min }}
+        - python {{ python_min }}.*
       imports:
         - allure_pytest
   - name: allure-pytest-bdd
@@ -97,7 +97,7 @@ outputs:
     requirements:
       host:
         - pip
-        - python {{ python_min }}
+        - python {{ python_min }}.*
         - setuptools
         - setuptools-scm
       run:
@@ -108,7 +108,7 @@ outputs:
     script: install.sh
     test:
       requires:
-        - python {{ python_min }}
+        - python {{ python_min }}.*
       imports:
         - allure_pytest_bdd
   - name: allure-robotframework
@@ -117,7 +117,7 @@ outputs:
     requirements:
       host:
         - pip
-        - python {{ python_min }}
+        - python {{ python_min }}.*
         - setuptools
         - setuptools-scm
       run:
@@ -127,7 +127,7 @@ outputs:
     script: install.sh
     test:
       requires:
-        - python {{ python_min }}
+        - python {{ python_min }}.*
       imports:
         - AllureLibrary
         - allure_robotframework
